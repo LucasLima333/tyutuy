@@ -1,0 +1,5 @@
+# Dependências mínimas para o Web Service (Flask + Gunicorn no Render).
+# Streamlit não é usado por server.py; mantê-lo fora evita build lento/timeout no plano free.
+flask>=3.0
+folium>=0.16.0
+gunicorn>=22.0.0

@@ -1,0 +1,15 @@
+# Blueprint Render: https://render.com/docs/infrastructure-as-code
+# No dashboard: New > Blueprint > conecte este repositório (detecta render.yaml).
+# Ou Web Service manual com os mesmos build/start abaixo.
+#
+# Build usa requirements-render.txt (sem Streamlit) para o deploy não estourar tempo/memória no free tier.
+
+services:
+  - type: web
+    name: ecodescarte
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install --no-cache-dir -r requirements-render.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /
